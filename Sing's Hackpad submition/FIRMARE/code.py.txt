@@ -1,0 +1,128 @@
+import time
+import board
+import digitalio
+import usb_hid
+import neopixel
+import rotaryio
+import displayio
+import terminalio
+import adafruit_displayio_ssd1306
+from adafruit_display_text import label
+from adafruit_hid.keyboard import Keyboard
+from adafruit_hid.keycode import Keycode
+from adafruit_hid.consumer_control import ConsumerControl
+from adafruit_hid.consumer_control_code import ConsumerControlCode
+
+# --- [BRACKET SETTINGS: EDIT THESE EASILY] ---
+MODES = [
+    {
+        "NAME": "INVENTOR",
+        "COLOR": (255, 0, 0), # Red
+        "KEYS": [
+            Keycode.S, Keycode.E, Keycode.H, Keycode.F4,
+            Keycode.L, Keycode.C, Keycode.D, Keycode.M,
+            Keycode.F7, Keycode.F8, Keycode.F10, Keycode.G,
+            Keycode.TAB, Keycode.ESCAPE, Keycode.SPACE, "ESTOP"
+        ]
+    },
+    {
+        "NAME": "KICAD",
+        "COLOR": (0, 255, 0), # Green
+        "KEYS": [
+            Keycode.W, Keycode.A, Keycode.M, Keycode.G,
+            Keycode.X, Keycode.Y, Keycode.V, Keycode.B,
+            Keycode.D, Keycode.E, Keycode.R, Keycode.U,
+            Keycode.F1, Keycode.F2, Keycode.F3, "ESTOP"
+        ]
+    },
+    {
+        "NAME": "BROWSING",
+        "COLOR": (0, 0, 255), # Blue
+        "KEYS": [
+            Keycode.CONTROL, Keycode.T, Keycode.W, Keycode.F5,
+            Keycode.CONTROL, Keycode.ONE, Keycode.TWO, Keycode.THREE,
+            Keycode.ALT, Keycode.LEFT_ARROW, Keycode.RIGHT_ARROW, Keycode.HOME,
+            Keycode.PAGE_UP, Keycode.PAGE_DOWN, Keycode.ENTER, "ESTOP"
+        ]
+    }
+]
+
+# --- [HARDWARE PIN MAPPING] ---
+# Key Matrix (From your KiCad Schematic)
+row_pins = [board.D7, board.D8, board.D9, board.D10]
+col_pins = [board.A0, board.A1, board.A2, board.A3]
+
+# Encoders (Schematic SW18 and SW19)
+enc1 = rotaryio.IncrementalEncoder(board.D0, board.D1) # Mode Nav
+enc1_sw = digitalio.DigitalInOut(board.D2) 
+enc2 = rotaryio.IncrementalEncoder(board.D6, board.A2) # Vol/Bright
+enc2_sw = digitalio.DigitalInOut(board.A3)
+
+# NeoPixels (SK6812MINI-E)
+pixels = neopixel.NeoPixel(board.D3, 16, brightness=0.3, auto_write=False)
+
+# I2C OLED Display
+i2c = board.I2C()
+display_bus = displayio.I2CDisplay(i2c, device_address=0x3C)
+display = adafruit_displayio_ssd1306.SSD1306(display_bus, width=128, height=32)
+
+# --- [INITIALIZATION] ---
+kbd = Keyboard(usb_hid.devices)
+cc = ConsumerControl(usb_hid.devices)
+current_mode_idx = 0
+in_menu = False
+last_enc1_pos = enc1.position
+last_enc2_pos = enc2.position
+
+# --- [HELPER FUNCTIONS] ---
+def update_display(title, subtitle):
+    main_group = displayio.Group()
+    title_lab = label.Label(terminalio.FONT, text=title, color=0xFFFFFF, x=5, y=10)
+    sub_lab = label.Label(terminalio.FONT, text=subtitle, color=0xFFFFFF, x=5, y=25)
+    main_group.append(title_lab)
+    main_group.append(sub_lab)
+    display.show(main_group)
+
+def handle_estop():
+    # Visual Feedback
+    pixels.fill((255, 255, 255))
+    pixels.show()
+    # Save (Ctrl+S) and Escape
+    kbd.press(Keycode.CONTROL, Keycode.S)
+    time.sleep(0.1)
+    kbd.release_all()
+    kbd.press(Keycode.ESCAPE)
+    time.sleep(0.1)
+    kbd.release_all()
+    time.sleep(0.5)
+
+# --- [MAIN LOOP] ---
+update_display("MODE:", MODES[current_mode_idx]["NAME"])
+
+while True:
+    # 1. Handle Mode Selection (Encoder 1)
+    cur_enc1_pos = enc1.position
+    if cur_enc1_pos != last_enc1_pos:
+        diff = cur_enc1_pos - last_enc1_pos
+        current_mode_idx = (current_mode_idx + diff) % len(MODES)
+        pixels.fill(MODES[current_mode_idx]["COLOR"])
+        pixels.show()
+        update_display("SELECT MODE:", MODES[current_mode_idx]["NAME"])
+        last_enc1_pos = cur_enc1_pos
+
+    # 2. Handle Volume/Brightness (Encoder 2)
+    cur_enc2_pos = enc2.position
+    if cur_enc2_pos != last_enc2_pos:
+        if cur_enc2_pos > last_enc2_pos:
+            cc.send(ConsumerControlCode.VOLUME_INCREMENT)
+        else:
+            cc.send(ConsumerControlCode.VOLUME_DECREMENT)
+        last_enc2_pos = cur_enc2_pos
+
+    # 3. Handle Key Presses (Simplified Matrix Logic)
+    # Note: For your physical matrix, we'd use a Keypad scanner here
+    # This section is the bridge to your bracket keys:
+    # if key_pressed == 15: # Your E-STOP position
+    #    handle_estop()
+    
+    time.sleep(0.01) # Debounce
