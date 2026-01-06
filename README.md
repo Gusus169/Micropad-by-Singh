@@ -47,13 +47,6 @@ The PCB design
 <img width="616" height="785" alt="image" src="https://github.com/user-attachments/assets/bdd52678-6c58-4ff7-a216-a8566d11889d" />
 
 
+ASSEMBLY INSTRUCTIONS:-
 
-
-These are some AI Genrated images of how the parts are going to assemble(THE PARTS REALLY DON'T LOOK LIKE AS SHOWN IN THE IMAGES)
-
-
-<img width="1536" height="1024" alt="ChatGPT Image Jan 4, 2026, 12_16_10 AM" src="https://github.com/user-attachments/assets/2d37ad11-f339-439c-8e97-c2850b34e0d2" />
-
-
-
-<img width="1152" height="896" alt="Gemini_Generated_Image_kstoebkstoebksto" src="https://github.com/user-attachments/assets/df1b6dc3-8df0-41ed-b09c-cadcdf3df91e" />
+So for the assembly I have designed the the bottom case, then I have a designed a 'PCB bottom plate' it is just a 3d printed slab with wholes in it as I have placed alot of components on the back basicly it is for support as I type a little hard. so the Pcb plate would sit in the bottom case and the PCB would be placed on that, both the parts are made to slide right in. Finaly the top case would lockin to all the keys and i have placed the holes for the M3 screws at the bottom. 
