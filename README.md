@@ -53,7 +53,7 @@ I got back into fixing the project. I reordered all the components to another PC
 </div>
 
 
-<!--
+
 
 ## Full Assembly 
 
@@ -63,7 +63,9 @@ I got back into fixing the project. I reordered all the components to another PC
 
 </div>
 
--->
+### Onshape link - [Link](https://cad.onshape.com/documents/9c92c5028b1ae294f2e0149a/w/3ddfe94c3647d7f87f5f94b3/e/33f986b64d9a8f1c38cdf6fb?renderMode=0&uiState=6b271706b8fd04b6dc8a7d42)
+
+
 
 ## Final Build
 
@@ -76,7 +78,7 @@ I got back into fixing the project. I reordered all the components to another PC
 </div>
 
 
-Assembly Instructions:-
+## Assembly Instructions:-
 
 So the assembly instructions are quite simple. Solder all the components according to the PCB Files. Print all the 3D models. Insert the heat sinks. Place the assembled PCB on the bottom case; place the top case on it; screw in the screws from the bottom and enjoy the productivity.
 
