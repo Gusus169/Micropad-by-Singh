@@ -7,7 +7,7 @@ This is my first-ever project. A micropad featuring 16 keys, 2 rotary encoders, 
 <img width="1038" height="628" alt="image" src="https://github.com/Gusus169/Micropad-by-Singh/blob/main/assets/Render_1.png" />
 
 
-## Fearures
+## Features
 - 16 Milky yellow Gateron Switches
 - 2 rotary encoders; Used to switch Key layout and RGB modes.
 - 0.91" OLED display 
@@ -19,7 +19,7 @@ This is my first-ever project. A micropad featuring 16 keys, 2 rotary encoders, 
 - 6.5-degree inclined case for comfort
 
 
-## Brief Summary 
+## Quick Summary 
 
 This is my first-ever project on HackClub; today is roughly one year from the day I started this project in the program called BLUEPRINT. Despite it being my first-ever project, I added as many features as I could, as a simple project didn't sit right with me at all. During the assembly process, it didn't work on the first try due to a soldering issue (I learned to test the build before soldering on all the components), and dude to academic pressure, the project was abandoned for a while. 
 
@@ -29,8 +29,8 @@ I got back into fixing the project. I reordered all the components to another PC
 <div align="center">   
   
 
-|**Front Assembly:**|**Back Assembly:**|
-|-------------------|------------------|
+|**Front Assembly**|**Back Assembly**|
+|------------------|-----------------|
 | <img width="686" height="705" alt="Front PCB" src="https://github.com/Gusus169/Micropad-by-Singh/blob/main/assets/fornt_pcb_assembly.png?v=2" />|<img width="686" height="705" alt="Back PCB" src="https://github.com/Gusus169/Micropad-by-Singh/blob/main/assets/back_pcb_assembly.png?v=2" />|
 
 
@@ -67,7 +67,7 @@ I got back into fixing the project. I reordered all the components to another PC
 
 
 
-## Final Build
+## Final Build - [Link](https://github.com/Gusus169/Micropad-by-Singh/blob/main/Build.md)
 
 <div align="center">   
 
