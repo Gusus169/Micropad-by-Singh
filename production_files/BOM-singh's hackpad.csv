@@ -1,0 +1,16 @@
+Comment,Designator,Footprint,LCSC,Quantity,,
+100NF,"C1,C10,C11,C12,C13,C14,C15,C18,C2,C20,C21,C3,C4,C5,C6,C7,C8,C9",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,C1590,18,https://www.lcsc.com/product-detail/C1590.html,0.76
+10K,"M1,M2",R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1489,2,https://www.lcsc.com/product-detail/C1489.html,0.44
+10uf,C22,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C1713,1,https://www.lcsc.com/product-detail/C1713.html,0.43
+1N4148W,"D1,D10,D11,D12,D13,D14,D15,D16,D2,D3,D4,D5,D6,D7,D8,D9",D_DO-41_SOD81_P2.54mm_Vertical_AnodeUp,C84410,16,https://www.lcsc.com/product-detail/C84410.html,0.87
+330ohm,R1,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C1011,1,https://www.lcsc.com/product-detail/C17630.html,0.31
+4.7K,"R2,R3",R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C17673,2,https://www.lcsc.com/product-detail/C17673.html,0.24
+4.7k,"R4,R5",R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,C17673,2,https://www.lcsc.com/product-detail/C17673.html,0.24
+C_Polarized,C17,CAP_YX_8X11P5_RUB,C2165454,1,https://www.lcsc.com/product-detail/C2165454.html,1.66
+MCP23017_SS,U2,SSOP-28_5.3x10.2mm_P0.65mm,C506653,1,https://www.lcsc.com/product-detail/C506653.html,1.70
+RotaryEncoder_Switch_MP,"SW18,SW19",RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm WITH 3D FINAL,C470754,2,https://www.lcsc.com/product-detail/C470754.html,4.62
+SK6812MINI-E,"RGB1,RGB10,RGB11,RGB12,RGB13,RGB14,RGB15,RGB16,RGB2,RGB3,RGB4,RGB5,RGB6,RGB7,RGB8,RGB9",LED_SK6812MINI-E_Reverse with 3d,C5149201,16,https://www.lcsc.com/product-detail/C5149201.html,1.63
+SN74LVC1T45DBV,U1,SOT-23-6,C7843,1,https://www.lcsc.com/product-detail/C7843.html,0.42
+SW_Push_45deg,SW1-16,SW_Cherry_MX_1.00u_PCB with 3d,,1,https://kineticlabs.com/switches/gateron/milky-yellow-pro-linear-ks-3,$3.78 
+XIAO-RP2040-DIP,U3,XIAO-RP2040-DIP WITH 3D,,1,https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html?srsltid=AY6E962kRj1aOCmmOl0oXGdGtVjdQnGC3LsILUm8DFx_IQH_MHuJbtqA,$4.99 
+,,,,,Total Estimate,$23.19 
